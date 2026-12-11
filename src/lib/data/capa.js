@@ -1,9 +1,10 @@
 // Data dummy: Ketidaksesuaian dan tindakan korektif (Klausul 10.2).
 import { rng, PEOPLE, MONTHS, TODAY, addDays, pad, monthOf } from './core';
 import { findings, feedback } from './audit';
+import { TQ_BLUE } from '../palette';
 
 export const CAPA_STATUSES = ['Open', 'On Progress', 'Overdue', 'Closed'];
-export const CAPA_STATUS_COLORS = { Open: '#3b5bdb', 'On Progress': '#d4a73a', Overdue: '#c2453d', Closed: '#2f8a5f' };
+export const CAPA_STATUS_COLORS = { Open: TQ_BLUE, 'On Progress': '#d4a73a', Overdue: '#c2453d', Closed: '#2f8a5f' };
 export const CAPA_CATEGORIES = ['Quality', 'Process', 'Equipment', 'Supplier', 'Safety', 'Environment'];
 export const ROOT_CAUSES = ['Man (Human Error)', 'Material', 'Machine', 'Method', 'Measurement', 'Environment'];
 

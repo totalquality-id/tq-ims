@@ -4,6 +4,7 @@ import {
   Radar, Users, MessagesSquare, Target, TrendingUp, ScrollText, MailCheck, ShieldAlert, Crosshair,
   UserRound, Grid3x3, GraduationCap, Award, FileText, ClipboardList, SearchCheck, MessageSquareHeart, Wrench,
 } from 'lucide-react';
+import { LEVEL_SCALE } from './palette';
 
 export const SUBMODULES = {
   pestel: {
@@ -72,7 +73,7 @@ export const SUBMODULES = {
   employees: {
     short: 'Matriks Karyawan', icon: UserRound,
     charts: [
-      { id: 'level', title: 'Level kompetensi', type: 'donut', field: 'levelKeseluruhan', order: [5, 4, 3, 2, 1], label: (v) => `Level ${v}` },
+      { id: 'level', title: 'Level kompetensi', type: 'donut', field: 'levelKeseluruhan', order: [5, 4, 3, 2, 1], colors: LEVEL_SCALE, label: (v) => `Level ${v}` },
       { id: 'departemen', title: 'Karyawan per departemen', type: 'bar', field: 'departemen' },
     ],
   },
@@ -80,7 +81,7 @@ export const SUBMODULES = {
     short: 'Nilai Kompetensi', icon: Grid3x3, readOnly: true,
     charts: [
       { id: 'gap', title: 'Gap per kompetensi', type: 'bar', field: 'skill', where: (r) => r.status === 'Gap', whereFilter: { status: 'Gap' } },
-      { id: 'level', title: 'Sebaran level', type: 'donut', field: 'level', order: [5, 4, 3, 2, 1], label: (v) => `Level ${v}` },
+      { id: 'level', title: 'Sebaran level', type: 'donut', field: 'level', order: [5, 4, 3, 2, 1], colors: LEVEL_SCALE, label: (v) => `Level ${v}` },
     ],
   },
   trainings: {

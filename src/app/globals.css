@@ -43,15 +43,21 @@
   --tone-sky-bg: #e5f3fb;    --tone-sky-fg: #1d76a6;
   --tone-gray-bg: #eef0f4;   --tone-gray-fg: #4d5663;
 
-  /* Palet grafik kategorikal (urutan tetap, sudah divalidasi buta warna). */
-  --chart-1: #4c6ef5;
-  --chart-2: #e09a1a;
-  --chart-3: #8b7cf0;
-  --chart-4: #1fa58a;
-  --chart-5: #e2694a;
-  --chart-6: #2f8fc2;
-  --chart-7: #d9628f;
-  --chart-8: #4f9e3f;
+  /* Warna logo TQ (sedikit diredam) untuk grafik dan skala data.
+     Sumber yang sama ada di src/lib/palette.js. */
+  --tq-blue: #1424d4;
+  --tq-gold: #e9b400;
+  --tq-navy: #0c1680;
+
+  /* Palet grafik kategorikal, urutan tetap. */
+  --chart-1: #1424d4;
+  --chart-2: #e9b400;
+  --chart-3: #8a92ea;
+  --chart-4: #5f6f86;
+  --chart-5: #c4c8f4;
+  --chart-6: #0c1680;
+  --chart-7: #a9820c;
+  --chart-8: #0a1050;
 
   /* Warna status: hanya untuk makna, selalu disertai label. */
   --green-50: #ebf8f1;
@@ -636,10 +642,10 @@ td.center, th.center { text-align: center; }
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 button.level-cell:hover { transform: scale(1.08); box-shadow: var(--shadow-md); }
-.lv-5 { background: #1d2c6e; color: #fff; }
-.lv-4 { background: #3b5bdb; color: #fff; }
-.lv-3 { background: #9fb0ec; color: #1d2c6e; }
-.lv-2 { background: #d5ddf8; color: #2f4ac0; }
+.lv-5 { background: var(--tq-navy); color: #fff; }
+.lv-4 { background: var(--tq-blue); color: #fff; }
+.lv-3 { background: #a9aef0; color: var(--tq-navy); }
+.lv-2 { background: #dcdffa; color: var(--tq-blue); }
 .lv-1 { background: #eceff5; color: #4b5465; }
 
 /* ─── Formulir ──────────────────────────────────────────────────────────── */

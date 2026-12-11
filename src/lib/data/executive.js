@@ -1,13 +1,14 @@
 // Data dummy: Kepemimpinan & kebijakan (Klausul 5), pemantauan kinerja (9.1) dan tinjauan manajemen (9.3).
 import { rng, MONTHS, PEOPLE, COMPANY, addDays, pad } from './core';
 import { employees } from './skill';
+import { SERIES } from '../palette';
 
 export const PERSPECTIVES = [
-  { key: 'Financial', label: 'Financial', sub: 'Keuangan', color: '#3b5bdb' },
-  { key: 'Customer', label: 'Customer', sub: 'Pelanggan', color: '#d4a73a' },
-  { key: 'Internal Process', label: 'Process', sub: 'Proses Internal', color: '#8fa2e6' },
-  { key: 'People', label: 'People', sub: 'SDM & K3', color: '#5f6f86' },
-  { key: 'Innovation & Growth', label: 'Innovation & Growth', sub: 'Inovasi', color: '#b9c3d6' },
+  { key: 'Financial', label: 'Financial', sub: 'Keuangan', color: SERIES[0] },
+  { key: 'Customer', label: 'Customer', sub: 'Pelanggan', color: SERIES[1] },
+  { key: 'Internal Process', label: 'Process', sub: 'Proses Internal', color: SERIES[2] },
+  { key: 'People', label: 'People', sub: 'SDM & K3', color: SERIES[3] },
+  { key: 'Innovation & Growth', label: 'Innovation & Growth', sub: 'Inovasi', color: SERIES[4] },
 ];
 
 // [kode, nama, perspektif, satuan, target, arah, faktor awal, faktor akhir, PIC dept, desimal]

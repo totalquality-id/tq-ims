@@ -10,8 +10,9 @@ import {
   LineChart, Line, ComposedChart, ScatterChart, Scatter, ZAxis, ReferenceLine, ReferenceArea, LabelList,
 } from 'recharts';
 import { fmtNum } from '@/lib/data/core';
+import { SERIES, TQ_BLUE, TQ_GOLD, TQ_NAVY } from '@/lib/palette';
 
-export const SERIES = ['#3b5bdb', '#d4a73a', '#8fa2e6', '#5f6f86', '#b9c3d6', '#2c4aa8', '#a58a5a', '#1d2c6e'];
+export { SERIES };
 const AXIS = { fontSize: 11.5, fill: '#636c7c' };
 const GRID = '#eceff5';
 // Grafik mengisi sisa tinggi kartu; `height` menjadi tinggi minimum.
@@ -130,7 +131,7 @@ export function StackedBars({ data, xKey = 'label', series, hrefFor, onPick, hei
           <CartesianGrid stroke={GRID} vertical={false} />
           <XAxis dataKey={xKey} tick={AXIS} axisLine={{ stroke: GRID }} tickLine={false} />
           <YAxis tick={AXIS} axisLine={false} tickLine={false} width={yWidth} allowDecimals={false} />
-          <Tooltip content={<ChartTooltip unit={unit} total={stacked} />} cursor={{ fill: 'rgb(76 110 245 / 0.06)' }} />
+          <Tooltip content={<ChartTooltip unit={unit} total={stacked} />} cursor={{ fill: 'rgb(20 36 212 / 0.06)' }} />
           {series.map((s, i) => (
             <Bar
               key={s.key}
@@ -151,8 +152,8 @@ export function StackedBars({ data, xKey = 'label', series, hrefFor, onPick, hei
             </Bar>
           ))}
           {totalLine && (
-            <Line type="linear" dataKey="__total" name="Total" stroke="#1d2c6e" strokeWidth={2} dot={{ r: 4, fill: '#1d2c6e', stroke: '#fff', strokeWidth: 2 }} activeDot={{ r: 6 }}>
-              <LabelList dataKey="__total" position="top" offset={10} style={{ fontSize: 11.5, fontWeight: 700, fill: '#1d2c6e' }} />
+            <Line type="linear" dataKey="__total" name="Total" stroke={TQ_NAVY} strokeWidth={2} dot={{ r: 4, fill: TQ_NAVY, stroke: '#fff', strokeWidth: 2 }} activeDot={{ r: 6 }}>
+              <LabelList dataKey="__total" position="top" offset={10} style={{ fontSize: 11.5, fontWeight: 700, fill: TQ_NAVY }} />
             </Line>
           )}
         </Chart>
@@ -182,7 +183,7 @@ export function TrendLines({ data, xKey = 'label', series, hrefFor, onPick, heig
           <CartesianGrid stroke={GRID} vertical={false} />
           <XAxis dataKey={xKey} tick={AXIS} axisLine={{ stroke: GRID }} tickLine={false} />
           <YAxis tick={AXIS} axisLine={false} tickLine={false} width={yWidth} domain={yDomain ?? ['auto', 'auto']} ticks={yTicks} tickFormatter={(v) => `${fmtNum(v)}${unit}`} />
-          <Tooltip content={<ChartTooltip unit={unit} hint={hrefFor || onPick ? 'Klik untuk lihat data bulan ini' : null} />} cursor={{ stroke: '#b4c0ef', strokeWidth: 1 }} />
+          <Tooltip content={<ChartTooltip unit={unit} hint={hrefFor || onPick ? 'Klik untuk lihat data bulan ini' : null} />} cursor={{ stroke: '#c4c8f4', strokeWidth: 1 }} />
           {target != null && <ReferenceLine y={target} stroke="#8790a0" strokeDasharray="4 4" label={{ value: `Target ${target}${unit}`, position: 'insideTopRight', fontSize: 11, fill: '#636c7c' }} />}
           {series.map((s) => (
             <Line
@@ -203,7 +204,7 @@ export function TrendLines({ data, xKey = 'label', series, hrefFor, onPick, heig
 }
 
 // ─── Bar horizontal (Top N), HTML murni ────────────────────────────────────
-export function BarList({ items, max, color = '#3b5bdb', unit = '', labelWidth }) {
+export function BarList({ items, max, color = TQ_BLUE, unit = '', labelWidth }) {
   const m = max ?? Math.max(...items.map((i) => i.value), 1);
   return (
     <div className="barlist">
@@ -227,7 +228,7 @@ export function BarList({ items, max, color = '#3b5bdb', unit = '', labelWidth }
 }
 
 // ─── Kolom sederhana satu seri ─────────────────────────────────────────────
-export function Columns({ data, xKey = 'label', yKey = 'value', color = '#3b5bdb', hrefFor, onPick, height = 180, unit = '', name = 'Jumlah' }) {
+export function Columns({ data, xKey = 'label', yKey = 'value', color = TQ_BLUE, hrefFor, onPick, height = 180, unit = '', name = 'Jumlah' }) {
   const router = useRouter();
   return (
     <div className="chart-fill" style={{ minHeight: height }}>
@@ -236,7 +237,7 @@ export function Columns({ data, xKey = 'label', yKey = 'value', color = '#3b5bdb
           <CartesianGrid stroke={GRID} vertical={false} />
           <XAxis dataKey={xKey} tick={AXIS} axisLine={{ stroke: GRID }} tickLine={false} interval={0} />
           <YAxis tick={AXIS} axisLine={false} tickLine={false} width={30} allowDecimals={false} />
-          <Tooltip content={<ChartTooltip unit={unit} hint={hrefFor ? 'Klik untuk lihat data detail' : null} />} cursor={{ fill: 'rgb(76 110 245 / 0.06)' }} />
+          <Tooltip content={<ChartTooltip unit={unit} hint={hrefFor ? 'Klik untuk lihat data detail' : null} />} cursor={{ fill: 'rgb(20 36 212 / 0.06)' }} />
           <Bar dataKey={yKey} name={name} fill={color} radius={[4, 4, 0, 0]} maxBarSize={24} onClick={(e) => { if (onPick) return onPick(e.payload ?? e); const h = hrefFor?.(e.payload ?? e); if (h) router.push(h); }} style={{ cursor: hrefFor || onPick ? 'pointer' : 'default' }}>
             {data.map((d, i) => <Cell key={i} fill={d.color ?? color} />)}
             <LabelList dataKey={yKey} position="top" style={{ fontSize: 11, fontWeight: 600, fill: '#394150' }} />
@@ -254,8 +255,8 @@ export function PowerInterest({ data, height = 300, hrefFor, onPick }) {
     <div className="chart-fill" style={{ minHeight: height }}>
       <ResponsiveContainer {...FILL}>
         <ScatterChart margin={{ top: 10, right: 16, bottom: 18, left: 0 }}>
-          <ReferenceArea x1={5.5} x2={10.5} y1={5.5} y2={10.5} fill="#eef1fb" fillOpacity={0.7} />
-          <ReferenceArea x1={0.5} x2={5.5} y1={5.5} y2={10.5} fill="#f7f4ea" fillOpacity={0.6} />
+          <ReferenceArea x1={5.5} x2={10.5} y1={5.5} y2={10.5} fill="#eef0fd" fillOpacity={0.7} />
+          <ReferenceArea x1={0.5} x2={5.5} y1={5.5} y2={10.5} fill="#fdf8e6" fillOpacity={0.6} />
           <ReferenceArea x1={5.5} x2={10.5} y1={0.5} y2={5.5} fill="#f2f4f8" fillOpacity={0.7} />
           <CartesianGrid stroke={GRID} />
           <XAxis type="number" dataKey="kepentingan" domain={[0.5, 10.5]} ticks={[1, 3, 5, 7, 9]} tick={AXIS} label={{ value: 'Kepentingan', position: 'insideBottom', offset: -10, fontSize: 11.5, fill: '#636c7c' }} />
@@ -279,7 +280,7 @@ export function PowerInterest({ data, height = 300, hrefFor, onPick }) {
             }}
           />
           <Scatter data={data} onClick={(e) => { if (onPick) return onPick(e.payload ?? e); const h = hrefFor?.(e.payload ?? e); if (h) router.push(h); }} style={{ cursor: 'pointer' }}>
-            {data.map((d) => <Cell key={d.id} fill={d.tipe === 'Internal' ? '#3b5bdb' : '#d4a73a'} stroke="#fff" strokeWidth={2} />)}
+            {data.map((d) => <Cell key={d.id} fill={d.tipe === 'Internal' ? TQ_BLUE : TQ_GOLD} stroke="#fff" strokeWidth={2} />)}
           </Scatter>
         </ScatterChart>
       </ResponsiveContainer>
@@ -288,7 +289,7 @@ export function PowerInterest({ data, height = 300, hrefFor, onPick }) {
 }
 
 // Sparkline mini untuk kartu hub.
-export function Sparkline({ values, color = '#3b5bdb', width = 120, height = 34 }) {
+export function Sparkline({ values, color = TQ_BLUE, width = 120, height = 34 }) {
   const min = Math.min(...values);
   const max = Math.max(...values);
   const span = max - min || 1;

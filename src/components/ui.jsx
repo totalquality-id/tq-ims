@@ -72,7 +72,7 @@ export function Seg({ value, onChange, options }) {
 
 export function Progress({ value, color, showLabel = true }) {
   const v = Math.max(0, Math.min(100, value ?? 0));
-  const c = color ?? (v >= 100 ? 'var(--green-500)' : v >= 70 ? 'var(--brand-500)' : v >= 40 ? 'var(--sun-500)' : 'var(--red-500)');
+  const c = color ?? (v >= 100 ? 'var(--green-500)' : v >= 70 ? 'var(--tq-blue)' : v >= 40 ? 'var(--sun-500)' : 'var(--red-500)');
   return (
     <div className="progress-row">
       <div className="progress"><div style={{ width: `${v}%`, background: c }} /></div>

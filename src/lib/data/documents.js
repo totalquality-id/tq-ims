@@ -1,13 +1,14 @@
 // Data dummy: Informasi terdokumentasi (Klausul 7.5): akses, proteksi, retensi, dan disposisi.
 import { rng, PEOPLE, TODAY, addDays, pad, daysBetween, monthOf } from './core';
+import { SERIES } from '../palette';
 
 export const DOC_CATEGORIES = [
-  { key: 'Manual', code: 'MAN', color: '#3b5bdb' },
-  { key: 'Prosedur (SOP)', code: 'SOP', color: '#d4a73a' },
-  { key: 'Instruksi Kerja', code: 'IK', color: '#8fa2e6' },
-  { key: 'Formulir', code: 'FRM', color: '#5f6f86' },
-  { key: 'Rekaman', code: 'REK', color: '#b9c3d6' },
-  { key: 'Dokumen Eksternal', code: 'EXT', color: '#2c4aa8' },
+  { key: 'Manual', code: 'MAN', color: SERIES[0] },
+  { key: 'Prosedur (SOP)', code: 'SOP', color: SERIES[1] },
+  { key: 'Instruksi Kerja', code: 'IK', color: SERIES[2] },
+  { key: 'Formulir', code: 'FRM', color: SERIES[3] },
+  { key: 'Rekaman', code: 'REK', color: SERIES[4] },
+  { key: 'Dokumen Eksternal', code: 'EXT', color: SERIES[5] },
 ];
 
 export const DEPT_CODE = {

@@ -1,13 +1,14 @@
 // Data dummy: Konteks organisasi (Klausul 4.1) dan pihak berkepentingan (4.2).
 import { rng, LAST6, PEOPLE, addDays, pad, TODAY, monthOf } from './core';
+import { SERIES } from '../palette';
 
 export const PESTEL_FACTORS = [
-  { key: 'Political', label: 'Political', letter: 'P', color: '#3b5bdb', tone: 'blue' },
-  { key: 'Economic', label: 'Economic', letter: 'E', color: '#5f6f86', tone: 'mint' },
-  { key: 'Social', label: 'Social', letter: 'S', color: '#b9c3d6', tone: 'peach' },
-  { key: 'Technological', label: 'Technological', letter: 'T', color: '#8fa2e6', tone: 'lilac' },
-  { key: 'Environmental', label: 'Environmental', letter: 'E', color: '#1d2c6e', tone: 'mint' },
-  { key: 'Legal', label: 'Legal', letter: 'L', color: '#a58a5a', tone: 'rose' },
+  { key: 'Political', label: 'Political', letter: 'P', color: SERIES[0], tone: 'blue' },
+  { key: 'Economic', label: 'Economic', letter: 'E', color: SERIES[3], tone: 'mint' },
+  { key: 'Social', label: 'Social', letter: 'S', color: SERIES[4], tone: 'peach' },
+  { key: 'Technological', label: 'Technological', letter: 'T', color: SERIES[2], tone: 'lilac' },
+  { key: 'Environmental', label: 'Environmental', letter: 'E', color: SERIES[5], tone: 'mint' },
+  { key: 'Legal', label: 'Legal', letter: 'L', color: SERIES[6], tone: 'rose' },
 ];
 
 // Isu khas pabrik garmen ekspor. [isu, dampak, jenis, departemen, tindakan]

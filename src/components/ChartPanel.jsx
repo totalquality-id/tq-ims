@@ -6,11 +6,12 @@ import Link from 'next/link';
 import { BarList, Columns, Donut, PowerInterest, SERIES, StackedBars, TrendLines } from './charts';
 import { Card, Gauge, Badge } from './ui';
 import { toneOf } from '@/lib/tones';
+import { TQ_BLUE, TQ_GOLD } from '@/lib/palette';
 import { LAST6, MONTHS, avgBy, countBy, monthShort } from '@/lib/data/core';
 import { PERSPECTIVES, scoreLabel } from '@/lib/data/executive';
 import { IPR, iprLevel } from '@/lib/ipr';
 
-const TONE_HEX = { success: '#2f8a5f', warning: '#d4a73a', danger: '#c2453d', info: '#3b5bdb' };
+const TONE_HEX = { success: '#2f8a5f', warning: '#d4a73a', danger: '#c2453d', info: TQ_BLUE };
 export const colorFor = (value, i) => TONE_HEX[toneOf(value)] ?? SERIES[i % SERIES.length];
 
 const TREND_KPIS = [
@@ -54,7 +55,7 @@ export function ChartBody({ cfg, rows, selected = {}, onPick, height = 210 }) {
   if (cfg.type === 'donut') {
     const s = sel(cfg.field);
     const data = groups(cfg, rows).map((g, i) => ({
-      name: g.label, value: g.value, color: colorFor(g.key, i),
+      name: g.label, value: g.value, color: cfg.colors?.[i] ?? colorFor(g.key, i),
       active: s.includes(g.key), dim: s.length > 0 && !s.includes(g.key),
       onClick: () => pick({ [cfg.field]: g.key }),
     }));
@@ -116,8 +117,8 @@ export function ChartBody({ cfg, rows, selected = {}, onPick, height = 210 }) {
       <>
         <PowerInterest data={rows} height={height + 40} onPick={(d) => pick({ open: d.id })} />
         <div className="legend-inline" style={{ justifyContent: 'center' }}>
-          <span><i style={{ background: '#3b5bdb', borderRadius: '50%' }} />Internal</span>
-          <span><i style={{ background: '#d4a73a', borderRadius: '50%' }} />Eksternal</span>
+          <span><i style={{ background: TQ_BLUE, borderRadius: '50%' }} />Internal</span>
+          <span><i style={{ background: TQ_GOLD, borderRadius: '50%' }} />Eksternal</span>
         </div>
       </>
     );
